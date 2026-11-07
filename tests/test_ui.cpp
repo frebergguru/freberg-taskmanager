@@ -19,6 +19,8 @@
 #include "app/style/appearance.h"
 #include "app/style/style.h"
 #include "app/views/processes.h"
+#include "app/views/processmodel.h"
+#include "app/format.h"
 #include "app/widgets/confirm.h"
 #include "app/widgets/sortmenu.h"
 
@@ -116,6 +118,56 @@ private slots:
         popout.hide();
         QCOMPARE(m_hub->wanted(), Subsystems(SubNone));
         QVERIFY(popout.sizeHint().isValid());
+    }
+
+    // Busy processes sit deep below idle ones like systemd. Sorted level by level on their
+    // own use, the tree showed only idle parents at the top, as if nothing used the CPU.
+    void treeSortsBranchesByWhatTheyUseTogether()
+    {
+        auto snapshot = std::make_shared<Snapshot>();
+        const auto add = [&snapshot](int pid, int ppid, const char* name, double cpu) {
+            auto info = std::make_shared<ProcessInfo>();
+            info->id = {pid, static_cast<std::uint64_t>(pid)};
+            info->name = name;
+            ProcessSample sample;
+            sample.info = info;
+            sample.ppid = ppid;
+            sample.cpuPct = Reading<double>::measured(cpu);
+            sample.rssBytes = Reading<std::uint64_t>::measured(1024);
+            snapshot->processes.push_back(sample);
+        };
+        add(1, 0, "init", 0.0);
+        add(2, 0, "kthreadd", 5.0);
+        add(10, 1, "idle-service", 0.0);
+        add(11, 1, "session", 0.0);
+        add(20, 11, "busy-game", 30.0);
+
+        ProcessModel model;
+        model.setTree(true);
+        model.sort(ProcessModel::Cpu, Qt::DescendingOrder);
+        model.update(snapshot);
+        const auto nameAt = [&model](int row, const QModelIndex& parent = {}) { return model.index(row, ProcessModel::Name, parent).data().toString(); };
+        QCOMPARE(nameAt(0), QStringLiteral("init")); // 30% below it beats kthreadd's own 5%
+        QCOMPARE(nameAt(1), QStringLiteral("kthreadd"));
+        const QModelIndex init = model.index(0, 0);
+        QCOMPARE(nameAt(0, init), QStringLiteral("session"));
+        QCOMPARE(nameAt(1, init), QStringLiteral("idle-service"));
+        // Each row still shows only its own reading.
+        QCOMPARE(model.index(0, ProcessModel::Cpu).data().toString(), Format::percent(0.0));
+
+        model.sort(ProcessModel::Cpu, Qt::AscendingOrder);
+        QCOMPARE(nameAt(0), QStringLiteral("kthreadd"));
+
+        model.setTree(false);
+        model.sort(ProcessModel::Cpu, Qt::DescendingOrder);
+        QCOMPARE(nameAt(0), QStringLiteral("busy-game"));
+        QCOMPARE(nameAt(1), QStringLiteral("kthreadd"));
+
+        // Names have no branch total, so the tree sorts them level by level as before.
+        model.setTree(true);
+        model.sort(ProcessModel::Name, Qt::AscendingOrder);
+        QCOMPARE(nameAt(0), QStringLiteral("init"));
+        QCOMPARE(nameAt(0, model.index(0, 0)), QStringLiteral("idle-service"));
     }
 
     void signalReachesARealProcessByItsVerifiedId()

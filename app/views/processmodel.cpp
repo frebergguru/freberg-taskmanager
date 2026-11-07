@@ -133,8 +133,62 @@ void ProcessModel::sort(int column, Qt::SortOrder order)
         rebuild();
 }
 
+// Columns where a branch's use is the sum of its processes' use.
+bool ProcessModel::sortsByBranch() const
+{
+    if (!m_tree)
+        return false;
+    switch (m_sortColumn) {
+    case Cpu:
+    case Memory:
+    case Disk:
+    case Energy:
+    case Network:
+    case Gpu: return true;
+    default: return false;
+    }
+}
+
+double ProcessModel::ownKey(const ProcessSample& s) const
+{
+    switch (m_sortColumn) {
+    case Cpu: return readingOrLow(s.cpuPct);
+    case Memory: return s.rssBytes.known() ? static_cast<double>(s.rssBytes.value) : -1.0;
+    case Disk: return diskTotal(s);
+    case Energy: return readingOrLow(energyOf(s));
+    case Network: return readingOrLow(s.networkBps);
+    case Gpu: return readingOrLow(s.gpuPct);
+    default: return -1.0;
+    }
+}
+
+// Nearly every process sits a few levels below systemd, so sorting each level by its own
+// use would leave the busy ones buried under idle parents. A branch is placed by what it
+// and everything below it use; each row still shows only its own reading.
+void ProcessModel::sumBranches()
+{
+    std::vector<int> order;
+    order.reserve(m_nodes.size());
+    order.insert(order.end(), m_roots.begin(), m_roots.end());
+    for (std::size_t i = 0; i < order.size(); ++i)
+        for (const int child : m_nodes[order[i]].children)
+            order.push_back(child);
+    for (Node& node : m_nodes)
+        node.branchKey = ownKey(node.sample);
+    // Parents come before their children in this order, so walking it backwards sums from the leaves up.
+    for (auto it = order.rbegin(); it != order.rend(); ++it) {
+        const Node& node = m_nodes[*it];
+        if (node.parent < 0 || node.branchKey < 0)
+            continue;
+        double& total = m_nodes[node.parent].branchKey;
+        total = (total < 0 ? 0.0 : total) + node.branchKey;
+    }
+}
+
 bool ProcessModel::lessThan(const Node& a, const Node& b) const
 {
+    if (sortsByBranch())
+        return a.branchKey < b.branchKey;
     const ProcessSample& x = a.sample;
     const ProcessSample& y = b.sample;
     switch (m_sortColumn) {
@@ -242,6 +296,8 @@ void ProcessModel::rebuild()
             m_roots.push_back(static_cast<int>(i));
         }
     }
+    if (sortsByBranch())
+        sumBranches();
     sortSiblings(m_roots);
     for (Node& node : m_nodes)
         sortSiblings(node.children);
@@ -385,6 +441,17 @@ QVariant ProcessModel::data(const QModelIndex& index, int role) const
 
 QVariant ProcessModel::headerData(int section, Qt::Orientation orientation, int role) const
 {
+    if (orientation == Qt::Horizontal && role == Qt::ToolTipRole && m_tree) {
+        switch (section) {
+        case Cpu:
+        case Memory:
+        case Disk:
+        case Energy:
+        case Network:
+        case Gpu: return tr("In the tree, sorting by this column places each branch by what it and everything it started use together.");
+        default: return {};
+        }
+    }
     if (orientation != Qt::Horizontal || role != Qt::DisplayRole)
         return {};
     switch (section) {

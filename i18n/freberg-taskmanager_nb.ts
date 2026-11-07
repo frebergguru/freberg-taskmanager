@@ -2421,72 +2421,77 @@ Kjente begrensninger står i README-filen.</translation>
         <translation>Hviler</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="391"/>
+        <location filename="../app/views/processmodel.cpp" line="451"/>
+        <source>In the tree, sorting by this column places each branch by what it and everything it started use together.</source>
+        <translation>I treet plasserer sortering etter denne kolonnen hver gren etter hva den og alt den har startet bruker til sammen.</translation>
+    </message>
+    <message>
+        <location filename="../app/views/processmodel.cpp" line="458"/>
         <source>Name</source>
         <translation>Navn</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="392"/>
+        <location filename="../app/views/processmodel.cpp" line="459"/>
         <source>PID</source>
         <translation>PID</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="393"/>
+        <location filename="../app/views/processmodel.cpp" line="460"/>
         <source>User</source>
         <translation>Bruker</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="394"/>
+        <location filename="../app/views/processmodel.cpp" line="461"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="395"/>
+        <location filename="../app/views/processmodel.cpp" line="462"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="396"/>
+        <location filename="../app/views/processmodel.cpp" line="463"/>
         <source>Memory</source>
         <translation>Minne</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="397"/>
+        <location filename="../app/views/processmodel.cpp" line="464"/>
         <source>Disk</source>
         <translation>Disk</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="398"/>
+        <location filename="../app/views/processmodel.cpp" line="465"/>
         <source>Energy (estimated)</source>
         <translation>Energi (anslått)</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="399"/>
+        <location filename="../app/views/processmodel.cpp" line="466"/>
         <source>Network (TCP)</source>
         <translation>Nettverk (TCP)</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="400"/>
+        <location filename="../app/views/processmodel.cpp" line="467"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="401"/>
+        <location filename="../app/views/processmodel.cpp" line="468"/>
         <source>Group</source>
         <translation>Gruppe</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="402"/>
+        <location filename="../app/views/processmodel.cpp" line="469"/>
         <source>Threads</source>
         <translation>Tråder</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="403"/>
+        <location filename="../app/views/processmodel.cpp" line="470"/>
         <source>Nice</source>
         <translation>Nice</translation>
     </message>
     <message>
-        <location filename="../app/views/processmodel.cpp" line="404"/>
+        <location filename="../app/views/processmodel.cpp" line="471"/>
         <source>Command line</source>
         <translation>Kommandolinje</translation>
     </message>

@@ -44,10 +44,14 @@ private:
         int parent = -1;
         int row = 0;
         std::vector<int> children;
+        double branchKey = -1.0; // in a tree: this process and everything below it, for sorting
     };
 
     void rebuild();
     void sortSiblings(std::vector<int>& siblings);
+    void sumBranches();
+    bool sortsByBranch() const;
+    double ownKey(const ProcessSample& s) const;
     bool lessThan(const Node& a, const Node& b) const;
     QString userName(unsigned uid) const;
     Reading<double> energyOf(const ProcessSample& s) const;
