@@ -5,6 +5,7 @@
 ### Fixed
 
 - Processes: in the tree, sorting by CPU, memory, disk, energy, network or GPU now places each branch by what it and everything it started use together. Before, each level was sorted on its own, so idle parents like systemd stayed on top and the busy processes were buried, which looked as if nothing used the CPU and sorting did nothing. Each row still shows only its own reading.
+- App History starts with the apps that used the most CPU time, and Connections starts sorted by protocol from A, instead of both starting from Z. The Protocol heading no longer gets cut off by the sort arrow.
 - Readings: peaks with no data say "Not recorded" instead of 0. Closing a connection, turning a column back on, a counter wrap and a GPU driver with no engine times no longer give a false figure. Offline processors keep their numbers, every CPU package counts towards power, and throttle events are no longer counted once per processor.
 - Actions: End Process Tree works out the family before asking. Suspend and Clear now ask first, and uninstalling a Debian package can no longer remove others that need it.
 - The window no longer freezes while a service or session action waits for a password.

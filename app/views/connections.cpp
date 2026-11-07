@@ -7,6 +7,7 @@
 
 #include <QCheckBox>
 #include <QHBoxLayout>
+#include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
@@ -16,6 +17,7 @@
 #include <QTreeWidget>
 #include <QVBoxLayout>
 #include <QWindow>
+#include <algorithm>
 
 namespace fg {
 
@@ -48,7 +50,9 @@ ConnectionsView::ConnectionsView(SamplerHub& hub)
     m_list->setHeaderLabels({tr("Protocol"), tr("Local address"), tr("Remote address"), tr("State"), tr("Process"), tr("PID"), tr("Sent"), tr("Received")});
     m_list->setAccessibleName(tr("Network connections"));
     const int unit = fontMetrics().averageCharWidth();
-    m_list->setColumnWidth(0, unit * 8);
+    m_list->sortByColumn(0, Qt::AscendingOrder); // left alone, Qt starts at Z
+    // Room for the heading and the sort arrow beside it, at any text size.
+    m_list->setColumnWidth(0, std::max(unit * 8, m_list->header()->sectionSizeHint(0)));
     m_list->setColumnWidth(1, unit * 26);
     m_list->setColumnWidth(2, unit * 26);
     m_list->setColumnWidth(3, unit * 14);

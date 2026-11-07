@@ -172,6 +172,7 @@ AppHistoryView::AppHistoryView(SamplerHub& hub)
     m_list->setRootIsDecorated(false);
     m_list->setSortingEnabled(true);
     m_list->setHeaderLabels({tr("App"), tr("CPU time"), tr("Disk"), tr("Network"), tr("First seen"), tr("Last seen")});
+    m_list->sortByColumn(1, Qt::DescendingOrder); // the apps that used the most first
     m_list->setAccessibleName(tr("App history"));
     m_list->setColumnWidth(0, fontMetrics().averageCharWidth() * 28);
     layout->addWidget(m_list, 1);
