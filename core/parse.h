@@ -65,6 +65,9 @@ struct PidIo {
 };
 bool parsePidIo(std::string_view text, PidIo& out);
 
+// /proc/<pid>/statm, in pages: resident set minus the part backed by files or shared memory.
+std::optional<std::uint64_t> parsePidStatmPrivatePages(std::string_view text);
+
 // "0-3,8,10-11" -> {0,1,2,3,8,10,11}
 std::vector<int> parseCpuList(std::string_view text);
 

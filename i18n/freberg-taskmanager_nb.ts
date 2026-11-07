@@ -39,47 +39,47 @@
         <translation>Sist sett</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="175"/>
+        <location filename="../app/views/apphistory.cpp" line="176"/>
         <source>App history</source>
         <translation>Apphistorikk</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="182"/>
+        <location filename="../app/views/apphistory.cpp" line="183"/>
         <source>&amp;Delete History</source>
         <translation>&amp;Slett historikk</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="191"/>
+        <location filename="../app/views/apphistory.cpp" line="192"/>
         <source>Delete History</source>
         <translation>Slett historikk</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="191"/>
+        <location filename="../app/views/apphistory.cpp" line="192"/>
         <source>Delete all app history?</source>
         <translation>Slette all apphistorikk?</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="211"/>
+        <location filename="../app/views/apphistory.cpp" line="212"/>
         <source>%1 h %2 min</source>
         <translation>%1 t %2 min</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="211"/>
+        <location filename="../app/views/apphistory.cpp" line="212"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="212"/>
+        <location filename="../app/views/apphistory.cpp" line="213"/>
         <source>Not measured</source>
         <translation>Ikke målt</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="222"/>
+        <location filename="../app/views/apphistory.cpp" line="223"/>
         <source>Collecting. Figures appear within a minute.</source>
         <translation>Samler inn. Tallene dukker opp i løpet av et minutt.</translation>
     </message>
     <message>
-        <location filename="../app/views/apphistory.cpp" line="222"/>
+        <location filename="../app/views/apphistory.cpp" line="223"/>
         <source>App history is off, so nothing is being collected.</source>
         <translation>Apphistorikk er av, så ingenting samles inn.</translation>
     </message>
@@ -252,82 +252,82 @@
 <context>
     <name>fg::ConnectionsView</name>
     <message>
-        <location filename="../app/views/connections.cpp" line="29"/>
+        <location filename="../app/views/connections.cpp" line="31"/>
         <source>&amp;Update automatically</source>
         <translation>&amp;Oppdater automatisk</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="30"/>
+        <location filename="../app/views/connections.cpp" line="32"/>
         <source>Show &amp;local (Unix) sockets</source>
         <translation>Vis &amp;lokale (Unix-)socketer</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="36"/>
+        <location filename="../app/views/connections.cpp" line="38"/>
         <source>&amp;Filter:</source>
         <translation>&amp;Filter:</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="38"/>
+        <location filename="../app/views/connections.cpp" line="40"/>
         <source>Filter connections</source>
         <translation>Filtrer tilkoblinger</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>Protocol</source>
         <translation>Protokoll</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>Local address</source>
         <translation>Lokal adresse</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>Remote address</source>
         <translation>Ekstern adresse</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>State</source>
         <translation>Tilstand</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>Process</source>
         <translation>Prosess</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>PID</source>
         <translation>PID</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>Sent</source>
         <translation>Sendt</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="48"/>
+        <location filename="../app/views/connections.cpp" line="50"/>
         <source>Received</source>
         <translation>Mottatt</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="49"/>
+        <location filename="../app/views/connections.cpp" line="51"/>
         <source>Network connections</source>
         <translation>Nettverkstilkoblinger</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="60"/>
+        <location filename="../app/views/connections.cpp" line="64"/>
         <source>&amp;End Process</source>
         <translation>&amp;Avslutt prosess</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="114"/>
+        <location filename="../app/views/connections.cpp" line="118"/>
         <source>Hidden (other user)</source>
         <translation>Skjult (annen bruker)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../app/views/connections.cpp" line="127"/>
+        <location filename="../app/views/connections.cpp" line="131"/>
         <source>%n connection(s) belong to processes we may not look into.</source>
         <translation>
             <numerusform>%n tilkobling tilhører en prosess vi ikke får se inn i.</numerusform>
@@ -335,32 +335,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="147"/>
+        <location filename="../app/views/connections.cpp" line="151"/>
         <source>Select a connection with a known process first.</source>
         <translation>Velg først en tilkobling med kjent prosess.</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="151"/>
+        <location filename="../app/views/connections.cpp" line="155"/>
         <source>End Process</source>
         <translation>Avslutt prosess</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="151"/>
+        <location filename="../app/views/connections.cpp" line="155"/>
         <source>Ask %1 (PID %2) to end?</source>
         <translation>Be %1 (PID %2) om å avslutte?</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="154"/>
+        <location filename="../app/views/connections.cpp" line="158"/>
         <source>End process: done.</source>
         <translation>Avslutt prosess: ferdig.</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="154"/>
+        <location filename="../app/views/connections.cpp" line="158"/>
         <source>The process has already ended.</source>
         <translation>Prosessen er allerede avsluttet.</translation>
     </message>
     <message>
-        <location filename="../app/views/connections.cpp" line="154"/>
+        <location filename="../app/views/connections.cpp" line="158"/>
         <source>End process failed: %1</source>
         <translation>Klarte ikke å avslutte prosessen: %1</translation>
     </message>
@@ -3167,125 +3167,135 @@ Den står stille til du velger Fortsett. Setter du en del av skrivebordet på ve
 <context>
     <name>fg::StartupView</name>
     <message>
-        <location filename="../app/views/startup.cpp" line="135"/>
+        <location filename="../app/views/startup.cpp" line="136"/>
         <source>&amp;Enable</source>
         <translation>&amp;Slå på</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="135"/>
+        <location filename="../app/views/startup.cpp" line="136"/>
         <source>&amp;Disable</source>
         <translation>Slå &amp;av</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="136"/>
+        <location filename="../app/views/startup.cpp" line="137"/>
         <source>&amp;Measure Times</source>
         <translation>&amp;Mål tider</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="142"/>
+        <location filename="../app/views/startup.cpp" line="143"/>
         <source>Name</source>
         <translation>Navn</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="142"/>
+        <location filename="../app/views/startup.cpp" line="143"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="142"/>
+        <location filename="../app/views/startup.cpp" line="143"/>
         <source>Source</source>
         <translation>Kilde</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="142"/>
+        <location filename="../app/views/startup.cpp" line="143"/>
         <source>Start time</source>
         <translation>Starttid</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="142"/>
+        <location filename="../app/views/startup.cpp" line="143"/>
         <source>Command</source>
         <translation>Kommando</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="143"/>
+        <location filename="../app/views/startup.cpp" line="144"/>
         <source>Startup items</source>
         <translation>Oppstartselementer</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="156"/>
+        <location filename="../app/views/startup.cpp" line="157"/>
         <source>Asks systemd how long user services took at the last start.</source>
         <translation>Spør systemd hvor lang tid brukertjenester brukte ved siste start.</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="182"/>
-        <location filename="../app/views/startup.cpp" line="196"/>
+        <location filename="../app/views/startup.cpp" line="183"/>
+        <location filename="../app/views/startup.cpp" line="206"/>
         <source>Enabled</source>
         <translation>På</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="182"/>
-        <location filename="../app/views/startup.cpp" line="196"/>
+        <location filename="../app/views/startup.cpp" line="183"/>
+        <location filename="../app/views/startup.cpp" line="206"/>
         <source>Disabled</source>
         <translation>Av</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="182"/>
+        <location filename="../app/views/startup.cpp" line="183"/>
         <source>Autostart file</source>
         <translation>Autostartfil</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="182"/>
+        <location filename="../app/views/startup.cpp" line="183"/>
         <source>Not on this desktop</source>
         <translation>Ikke på dette skrivebordet</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="196"/>
+        <location filename="../app/views/startup.cpp" line="206"/>
         <source>User service</source>
         <translation>Brukertjeneste</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="201"/>
+        <location filename="../app/views/startup.cpp" line="206"/>
+        <source>Started by another unit</source>
+        <translation>Startes av en annen enhet</translation>
+    </message>
+    <message>
+        <location filename="../app/views/startup.cpp" line="208"/>
+        <source>Not enabled itself, but a socket, a D-Bus request or another service starts it, so Disable will not keep it from starting.</source>
+        <translation>Ikke slått på selv, men en socket, en D-Bus-forespørsel eller en annen tjeneste starter den, så Slå av hindrer ikke at den starter.</translation>
+    </message>
+    <message>
+        <location filename="../app/views/startup.cpp" line="213"/>
         <source>Could not list user services: %1</source>
         <translation>Fikk ikke listet brukertjenester: %1</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="209"/>
+        <location filename="../app/views/startup.cpp" line="221"/>
         <source>Select an item first.</source>
         <translation>Velg et element først.</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="215"/>
+        <location filename="../app/views/startup.cpp" line="227"/>
         <source>%1 will %2 at the next login.</source>
         <translation>%1 vil %2 ved neste innlogging.</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="215"/>
+        <location filename="../app/views/startup.cpp" line="227"/>
         <source>start</source>
         <translation>starte</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="215"/>
+        <location filename="../app/views/startup.cpp" line="227"/>
         <source>not start</source>
         <translation>ikke starte</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="215"/>
+        <location filename="../app/views/startup.cpp" line="227"/>
         <source>Could not change %1: %2</source>
         <translation>Fikk ikke endret %1: %2</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="232"/>
-        <location filename="../app/views/startup.cpp" line="238"/>
+        <location filename="../app/views/startup.cpp" line="244"/>
+        <location filename="../app/views/startup.cpp" line="250"/>
         <source>Start times are not available on this system.</source>
         <translation>Starttider er ikke tilgjengelige på dette systemet.</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="252"/>
+        <location filename="../app/views/startup.cpp" line="264"/>
         <source>Not measured</source>
         <translation>Ikke målt</translation>
     </message>
     <message>
-        <location filename="../app/views/startup.cpp" line="254"/>
+        <location filename="../app/views/startup.cpp" line="266"/>
         <source>Start times are from the last login.</source>
         <translation>Starttidene er fra siste innlogging.</translation>
     </message>
@@ -3859,93 +3869,93 @@ Sending %2</translation>
 <context>
     <name>fg::UsersView</name>
     <message>
-        <location filename="../app/views/users.cpp" line="37"/>
+        <location filename="../app/views/users.cpp" line="39"/>
         <source>&amp;Users:</source>
         <translation>&amp;Brukere:</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="41"/>
-        <location filename="../app/views/users.cpp" line="49"/>
+        <location filename="../app/views/users.cpp" line="43"/>
+        <location filename="../app/views/users.cpp" line="51"/>
         <source>User</source>
         <translation>Bruker</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="41"/>
+        <location filename="../app/views/users.cpp" line="43"/>
         <source>Processes</source>
         <translation>Prosesser</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="41"/>
+        <location filename="../app/views/users.cpp" line="43"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="41"/>
-        <source>Memory</source>
-        <translation>Minne</translation>
-    </message>
-    <message>
-        <location filename="../app/views/users.cpp" line="41"/>
+        <location filename="../app/views/users.cpp" line="43"/>
         <source>Disk</source>
         <translation>Disk</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="42"/>
+        <location filename="../app/views/users.cpp" line="43"/>
+        <source>Private memory</source>
+        <translation>Privat minne</translation>
+    </message>
+    <message>
+        <location filename="../app/views/users.cpp" line="44"/>
         <source>Users</source>
         <translation>Brukere</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="45"/>
+        <location filename="../app/views/users.cpp" line="47"/>
         <source>&amp;Sessions:</source>
         <translation>&amp;Økter:</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="49"/>
+        <location filename="../app/views/users.cpp" line="51"/>
         <source>Session</source>
         <translation>Økt</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="49"/>
+        <location filename="../app/views/users.cpp" line="51"/>
         <source>Seat</source>
         <translation>Plass</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="50"/>
+        <location filename="../app/views/users.cpp" line="52"/>
         <source>Sessions</source>
         <translation>Økter</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="56"/>
+        <location filename="../app/views/users.cpp" line="58"/>
         <source>&amp;Lock</source>
         <translation>&amp;Lås</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="57"/>
+        <location filename="../app/views/users.cpp" line="59"/>
         <source>Sign &amp;Out</source>
         <translation>Logg &amp;ut</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="61"/>
+        <location filename="../app/views/users.cpp" line="63"/>
         <source>Lock</source>
         <translation>Lås</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="62"/>
+        <location filename="../app/views/users.cpp" line="64"/>
         <source>Sign out</source>
         <translation>Logg ut</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="74"/>
+        <location filename="../app/views/users.cpp" line="76"/>
         <source>Sessions are not available: %1</source>
         <translation>Økter er ikke tilgjengelige: %1</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="118"/>
+        <location filename="../app/views/users.cpp" line="127"/>
         <source>Select a session first.</source>
         <translation>Velg en økt først.</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="121"/>
+        <location filename="../app/views/users.cpp" line="130"/>
         <source>%1 session %2 of %3?
 
 Unsaved work may be lost.</source>
@@ -3954,17 +3964,17 @@ Unsaved work may be lost.</source>
 Ulagret arbeid kan gå tapt.</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="123"/>
+        <location filename="../app/views/users.cpp" line="132"/>
         <source>%1: waiting for the system...</source>
         <translation>%1: venter på systemet ...</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="125"/>
+        <location filename="../app/views/users.cpp" line="134"/>
         <source>%1: done.</source>
         <translation>%1: ferdig.</translation>
     </message>
     <message>
-        <location filename="../app/views/users.cpp" line="125"/>
+        <location filename="../app/views/users.cpp" line="134"/>
         <source>%1 failed: %2</source>
         <translation>%1 mislyktes: %2</translation>
     </message>

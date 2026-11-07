@@ -27,6 +27,7 @@ enum Subsystem : unsigned {
     // Costly extras, kept out of SubAll. They are read only while their column is shown.
     SubProcessGpu = 1u << 9,
     SubProcessNetwork = 1u << 10,
+    SubProcessPrivate = 1u << 11, // memory not shared with other processes, for per-user totals
 };
 using Subsystems = unsigned;
 
@@ -169,6 +170,7 @@ struct ProcessSample {
     Reading<double> readBps, writeBps;
     Reading<double> gpuPct;     // only with SubProcessGpu
     Reading<double> networkBps; // only with SubProcessNetwork; TCP only
+    Reading<std::uint64_t> privateBytes; // only with SubProcessPrivate; resident minus shared
 };
 
 struct Snapshot {

@@ -21,6 +21,8 @@ constexpr int kPathRole = Qt::UserRole;
 struct Totals {
     double cpu = 0;
     std::uint64_t memory = 0;
+    bool memoryKnown = false;
+    Availability memoryWhy = Availability::NotYetSampled;
     double disk = 0;
     int count = 0;
     bool cpuKnown = false;
@@ -38,7 +40,7 @@ UsersView::UsersView() : m_users(new QTreeWidget), m_sessions(new QTreeWidget), 
     usersLabel->setBuddy(m_users);
     layout->addWidget(usersLabel);
     m_users->setRootIsDecorated(false);
-    m_users->setHeaderLabels({tr("User"), tr("Processes"), tr("CPU"), tr("Memory"), tr("Disk")});
+    m_users->setHeaderLabels({tr("User"), tr("Processes"), tr("CPU"), tr("Private memory"), tr("Disk")});
     m_users->setAccessibleName(tr("Users"));
     layout->addWidget(m_users, 2);
 
@@ -80,7 +82,14 @@ void UsersView::onSnapshot(const Snapshot& snapshot)
     for (const ProcessSample& process : snapshot.processes) {
         Totals& t = totals[process.info->uid];
         ++t.count;
-        t.memory += process.rssBytes.value;
+        // Resident sizes would count shared libraries and shared memory once per process,
+        // so a user could seem to use more than the whole machine. Only private memory adds up.
+        if (process.privateBytes.known()) {
+            t.memory += process.privateBytes.value;
+            t.memoryKnown = true;
+        } else if (!t.memoryKnown) {
+            t.memoryWhy = process.privateBytes.state;
+        }
         if (process.cpuPct.known()) {
             t.cpu += process.cpuPct.value;
             t.cpuKnown = true;
@@ -105,7 +114,7 @@ void UsersView::onSnapshot(const Snapshot& snapshot)
         item->setText(0, entry ? QString::fromLocal8Bit(entry->pw_name) : QString::number(it.key()));
         item->setText(1, QString::number(t.count));
         item->setText(2, t.cpuKnown ? Format::percent(t.cpu) : Format::why(Availability::NotYetSampled));
-        item->setText(3, Format::bytes(t.memory));
+        item->setText(3, t.memoryKnown ? Format::bytes(t.memory) : Format::why(t.memoryWhy));
         // Other users' disk counters are closed to us, so say so rather than show 0.
         item->setText(4, t.diskKnown ? Format::diskRate(t.disk) : Format::why(t.diskWhy));
     }

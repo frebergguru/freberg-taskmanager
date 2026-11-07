@@ -19,6 +19,13 @@ private slots:
         QCOMPARE(out[0].idle, std::uint64_t(800));
     }
 
+    void statmPrivatePages()
+    {
+        QCOMPARE(*parsePidStatmPrivatePages("5000 300 120 10 0 200 0\n"), std::uint64_t(180));
+        QCOMPARE(*parsePidStatmPrivatePages("5000 100 120 10 0 200 0\n"), std::uint64_t(0)); // never below zero
+        QVERIFY(!parsePidStatmPrivatePages("5000"));
+    }
+
     void cpuBusy()
     {
         QCOMPARE(*cpuBusyPercent({1000, 800}, {1100, 850}), 50.0);

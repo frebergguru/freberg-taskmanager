@@ -13,6 +13,7 @@
 #include <QPushButton>
 #include <QStandardPaths>
 #include <QTextStream>
+#include <QSet>
 #include <QTreeWidget>
 #include <QVBoxLayout>
 #include <algorithm>
@@ -142,6 +143,11 @@ StartupView::StartupView()
     m_list->setHeaderLabels({tr("Name"), tr("Status"), tr("Source"), tr("Start time"), tr("Command")});
     m_list->setAccessibleName(tr("Startup items"));
     m_list->setColumnWidth(0, fontMetrics().averageCharWidth() * 32);
+    // Wide enough for the longest status in this language, at any text size.
+    int statusWidth = 0;
+    for (const QString& status : {tr("Enabled"), tr("Disabled"), tr("Not on this desktop"), tr("Started by another unit")})
+        statusWidth = std::max(statusWidth, fontMetrics().horizontalAdvance(status));
+    m_list->setColumnWidth(1, statusWidth + fontMetrics().averageCharWidth() * 3);
     m_list->sortByColumn(0, Qt::AscendingOrder);
     layout->addWidget(m_list, 1);
 
@@ -187,13 +193,24 @@ void StartupView::refresh()
 
     if (systemdAvailable()) {
         QString error;
+        // A disabled service can still start at every login: a socket, a D-Bus request or
+        // another unit pulls it in. Calling that "Disabled" would mislead.
+        QSet<QString> running;
+        QString unitsError;
+        for (const DBusUnit& unit : listUnits(true, &unitsError))
+            if (unit.activeState == QLatin1String("active") || unit.activeState == QLatin1String("activating") || unit.activeState == QLatin1String("reloading"))
+                running.insert(unit.name);
         for (const DBusUnitFile& file : listUnitFiles(true, &error)) {
             if (!file.path.endsWith(QLatin1String(".service")) || file.path.contains(QLatin1Char('@')))
                 continue;
             if (file.state != QLatin1String("enabled") && file.state != QLatin1String("disabled"))
                 continue;
             const QString name = QFileInfo(file.path).fileName();
-            auto* item = new QTreeWidgetItem(m_list, {name, file.state == QLatin1String("enabled") ? tr("Enabled") : tr("Disabled"), tr("User service"), QString(), file.path});
+            const bool enabled = file.state == QLatin1String("enabled");
+            const bool pulledIn = !enabled && running.contains(name);
+            auto* item = new QTreeWidgetItem(m_list, {name, enabled ? tr("Enabled") : (pulledIn ? tr("Started by another unit") : tr("Disabled")), tr("User service"), QString(), file.path});
+            if (pulledIn)
+                item->setToolTip(1, tr("Not enabled itself, but a socket, a D-Bus request or another service starts it, so Disable will not keep it from starting."));
             item->setData(0, kKindRole, UserUnit);
             item->setData(0, kKeyRole, name);
         }

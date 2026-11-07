@@ -191,6 +191,15 @@ void ProcessSampler::sample(std::int64_t nowMs, std::uint64_t totalCpuTicksDelta
             sample.cpuPct = Reading<double>::measured(100.0 * static_cast<double>(ticks - known.cpuTicks) / static_cast<double>(totalCpuTicksDelta));
         known.cpuTicks = ticks;
 
+        if (wanted & SubProcessPrivate) {
+            path.resize(pidLength);
+            path += "/statm";
+            const ReadStatus statmStatus = readFile(path, m_buffer);
+            const auto pages = statmStatus == ReadStatus::Ok ? parsePidStatmPrivatePages(m_buffer) : std::nullopt;
+            sample.privateBytes = pages ? Reading<std::uint64_t>::measured(*pages * static_cast<std::uint64_t>(m_pageSize))
+                                        : Reading<std::uint64_t>::missing(statmStatus == ReadStatus::Ok ? Availability::Unsupported : toAvailability(statmStatus));
+        }
+
         path.resize(pidLength);
         path += "/io";
         const ReadStatus ioStatus = readFile(path, m_buffer);

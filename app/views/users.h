@@ -11,7 +11,7 @@ class UsersView final : public View {
     Q_OBJECT
 public:
     UsersView();
-    Subsystems wants() const override { return SubProcesses; }
+    Subsystems wants() const override { return SubProcesses | SubProcessPrivate; }
     void onSnapshot(const Snapshot& snapshot) override;
     void opened() override { refresh(); }
     void refresh() override;

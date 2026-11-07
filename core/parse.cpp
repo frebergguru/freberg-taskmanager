@@ -212,6 +212,16 @@ bool parsePidStat(std::string_view text, PidStat& out)
     return true;
 }
 
+std::optional<std::uint64_t> parsePidStatmPrivatePages(std::string_view text)
+{
+    nextField(text); // total program size
+    const auto resident = parseU64(nextField(text));
+    const auto shared = parseU64(nextField(text));
+    if (!resident || !shared)
+        return std::nullopt;
+    return *resident >= *shared ? *resident - *shared : 0;
+}
+
 bool parsePidIo(std::string_view text, PidIo& out)
 {
     bool haveRead = false;

@@ -170,6 +170,18 @@ private slots:
         QCOMPARE(backend()->sample(SubProcesses)->processes[0].cpuPct.state, Availability::NotYetSampled);
     }
 
+    // Shared pages would be counted once per process, so per-user totals use only private memory.
+    void privateMemoryIsReadOnlyWhenAskedFor()
+    {
+        put("/proc/stat", "cpu  1000 0 0 0 0 0 0 0 0 0\n");
+        put("/proc/42/stat", "42 (app) S 1 42 42 0 -1 0 0 0 0 0 100 0 0 0 20 0 1 0 500 1000 10 0 0");
+        put("/proc/42/statm", "5000 300 120 10 0 200 0\n");
+        QCOMPARE(backend()->sample(SubProcesses)->processes[0].privateBytes.state, Availability::NotYetSampled);
+        const ProcessSample sample = backend()->sample(SubProcesses | SubProcessPrivate)->processes[0];
+        QCOMPARE(sample.privateBytes.state, Availability::Measured);
+        QCOMPARE(sample.privateBytes.value, std::uint64_t(180) * static_cast<std::uint64_t>(::sysconf(_SC_PAGESIZE)));
+    }
+
     void longNamesComeFromTheCommandLine()
     {
         const auto add = [this](int pid, const char* name, const QByteArray& command) {
