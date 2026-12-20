@@ -41,18 +41,12 @@ A task manager for Linux in C++20 and Qt 6 Widgets, in English and Norwegian. Se
 - Nothing is sent anywhere. The app makes no network requests, and any future one needs a generic User-Agent and no personal data.
 
 **Git**
-- The project lives at https://github.com/frebergguru/freberg-taskmanager. Commit locally, and don't push unless asked.
+- The project lives at https://github.com/frebergguru/freberg-taskmanager. Commit after each logical step and push straight after every commit.
 - Commits use this repo's local identity with the GitLab private address. Don't change it, and never use a personal address.
 
 **Releases**
 - Everything shipped must be stripped. `tools/release.sh` stops if `tools/check-stripped.sh` finds anything else.
 - The app is under GPL-3.0-or-later. `tools/release.sh` releases only committed code, puts the matching source next to the packages, and stops if `tools/third-party-notices.sh` can't name the license of a bundled library. Publish the source package with the others: `gh release create` with every file in `dist/`.
-
-## Shared machine
-
-This machine is shared with other sessions. Before a build, test run or anything else heavy, check who is busy and ask them, run one heavy job at a time at `-j2`, and say when you're done. Keep scratch files in `scratchpad/` or `build/`, never in `/tmp`.
-
-Never open a visible window while testing unless the user has asked for it. Use `QT_QPA_PLATFORM=offscreen`, or `tools/headless-wayland.sh` for the real Wayland code.
 
 ## Layout
 
@@ -92,3 +86,14 @@ tools/release.sh 2
 `--view N`, `--start-test` and `--export-icon FILE` also help with testing. Look at the pictures: several real bugs only showed up there.
 
 On the private compositor, menu tests fail because it has no pointer or keyboard, so Wayland refuses popups. Everything else should pass.
+
+## Shared rules (all of the owner's projects)
+
+- **Git:** commit after each logical step and push straight after every commit.
+- **No long dashes,** in any language: no em dash (U+2014), en dash (U+2013), figure dash (U+2012) or horizontal bar (U+2015). This covers code comments, commit messages, docs, game and UI text, letters and chat. Use a comma, colon, full stop or brackets instead, an ordinary hyphen (-) in compound words, and "to" / «til» or a hyphen in ranges (1990-1995). Only text that must match a real source exactly (real program output, a quoted title) keeps its dashes.
+- **Words:** never use the Norwegian word «ærlig» in anything written in the owner's name.
+- **Privacy:** never put the owner's name or e-mail address in a User-Agent or any request to an outside service; use a generic User-Agent. Secrets and test-account files are never printed, copied or committed.
+- **Texts for the owner or sent in the owner's name:** everything in writing. No phone numbers or "call me" in letters; ask for written replies.
+- **Writing for the owner:** short sentences, bullet lists, bold lead-ins.
+- **Clean builds:** clean the build tree (old outputs and intermediate folders for that target) before every build that someone will run or test, and check that what you hand over is fresh, the expected version and the right variant. Never remove anything the build does not recreate (keystores, downloaded SDKs, third_party/).
+- **Databases:** never write directly to a live database and never point a test suite at one. Live changes go only through owner-approved migrations and the project's scripts. One connection per script, no tight query loops.
